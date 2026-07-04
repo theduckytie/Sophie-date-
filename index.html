@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Sophie, drinks on Sunday? 🍸</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;600;700&display=swap');
+
+  :root{
+    --peach:#FFD9C2;
+    --blush:#FF9EBB;
+    --rose:#E8577D;
+    --rose-deep:#C93B64;
+    --wine:#7A2E45;
+    --gold:#F4C572;
+    --cream:#FFF8F1;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{
+    margin:0;padding:0;
+    height:100%;
+    min-height:100dvh;
+    overflow-x:hidden;
+  }
+
+  body{
+    font-family:'Quicksand',sans-serif;
+    background:linear-gradient(160deg,var(--peach) 0%,var(--blush) 55%,var(--rose) 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: max(24px, var(--safe-top)) max(20px, env(safe-area-inset-right)) max(24px, var(--safe-bottom)) max(20px, env(safe-area-inset-left));
+    position:relative;
+  }
+
+  .bg-floaties{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+
+  .floatie{
+    position:absolute;
+    bottom:-40px;
+    font-size:22px;
+    opacity:0;
+    animation:floatUp linear forwards;
+    will-change:transform,opacity;
+  }
+
+  @keyframes floatUp{
+    0%{transform:translate(0,0) rotate(0deg);opacity:0;}
+    12%{opacity:0.9;}
+    100%{transform:translate(var(--drift,20px), -115vh) rotate(25deg);opacity:0;}
+  }
+
+  .stage{position:relative;z-index:1;width:100%;max-width:420px;}
+
+  .card{
+    background:var(--cream);
+    border-radius:28px;
+    padding:36px 26px 32px;
+    box-shadow:0 20px 50px rgba(122,46,69,0.28);
+    text-align:center;
+    position:relative;
+    animation:cardIn .6s cubic-bezier(.2,.8,.2,1) both;
+  }
+
+  @keyframes cardIn{
+    0%{opacity:0;transform:translateY(18px) scale(.98);}
+    100%{opacity:1;transform:translateY(0) scale(1);}
+  }
+
+  .glasses{width:84px;height:auto;margin:0 auto 8px;display:block;}
+  .sparkle{animation:twinkle 1.6s ease-in-out infinite;transform-origin:70px 10px;}
+  @keyframes twinkle{0%,100%{opacity:0.25;}50%{opacity:1;}}
+
+  .headline{
+    font-family:'Caveat',cursive;
+    font-weight:700;
+    color:var(--wine);
+    font-size:clamp(28px,7vw,38px);
+    line-height:1.18;
+    margin:4px 0 12px;
+  }
+
+  .taunt{
+    color:var(--rose-deep);
+    font-size:15px;
+    font-weight:600;
+    margin:0 0 26px;
+    min-height:20px;
+    transition:opacity .2s ease;
+  }
+
+  .actions{
+    display:flex;
+    gap:14px;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    min-height:56px;
+  }
+
+  .btn{
+    border:none;
+    border-radius:999px;
+    padding:14px 28px;
+    font-family:'Quicksand',sans-serif;
+    font-weight:700;
+    font-size:17px;
+    cursor:pointer;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease, top .35s ease, left .35s ease;
+  }
+
+  .btn-yes{
+    background:linear-gradient(135deg,var(--rose),var(--rose-deep));
+    color:var(--cream);
+    box-shadow:0 10px 24px rgba(201,59,100,0.4);
+  }
+  .btn-yes:active{transform:scale(0.96);}
+
+  .btn-no{
+    background:transparent;
+    color:var(--wine);
+    border:2px solid var(--wine);
+    padding:12px 26px;
+  }
+
+  .btn-no.dodging{
+    position:fixed;
+    z-index:10;
+  }
+
+  .card.celebrate .headline,
+  .card.celebrate .taunt,
+  .card.celebrate .actions{display:none;}
+
+  .celebrate-msg{
+    display:none;
+    font-family:'Caveat',cursive;
+    font-weight:700;
+    color:var(--wine);
+    font-size:clamp(26px,7vw,34px);
+    line-height:1.25;
+    margin:4px 0 0;
+  }
+  .card.celebrate .celebrate-msg{display:block;}
+
+  .confetti-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20;}
+  .confetti-piece{
+    position:absolute;
+    top:-40px;
+    animation:confettiFall linear forwards;
+  }
+  @keyframes confettiFall{
+    0%{transform:translateY(0) rotate(0deg);opacity:1;}
+    100%{transform:translateY(115vh) rotate(600deg);opacity:0.9;}
+  }
+
+  @media (max-width:360px){
+    .card{padding:28px 18px 26px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .floatie,.confetti-piece,.sparkle,.card{animation:none;}
+    .btn{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="bg-floaties" id="floaties"></div>
+
+  <main class="stage">
+    <div class="card" id="card">
+      <svg class="glasses" viewBox="0 0 140 90" aria-hidden="true">
+        <g stroke="#7A2E45" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="rotate(-12 40 27)">
+            <path d="M25 15 L55 15 L42 40 L38 40 Z"/>
+            <line x1="40" y1="40" x2="40" y2="65"/>
+            <line x1="28" y1="70" x2="52" y2="70"/>
+          </g>
+          <g transform="rotate(12 100 27)">
+            <path d="M85 15 L115 15 L102 40 L98 40 Z"/>
+            <line x1="100" y1="40" x2="100" y2="65"/>
+            <line x1="88" y1="70" x2="112" y2="70"/>
+          </g>
+        </g>
+        <g class="sparkle" stroke="#F4C572" stroke-width="3" stroke-linecap="round">
+          <line x1="70" y1="4" x2="70" y2="16"/>
+          <line x1="60" y1="10" x2="70" y2="14"/>
+          <line x1="80" y1="10" x2="70" y2="14"/>
+        </g>
+      </svg>
+
+      <h1 class="headline">Sophie, will you go for drinks with me on Sunday?</h1>
+      <p class="taunt" id="taunt">🍸 Whenever suits you — I'm easy.</p>
+
+      <div class="actions" id="actions">
+        <button class="btn btn-yes" id="yesBtn">Yes</button>
+        <button class="btn btn-no" id="noBtn">No</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="confetti-layer" id="confetti"></div>
+
+<script>
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  const card = document.getElementById('card');
+  const taunt = document.getElementById('taunt');
+
+  let dodgeCount = 0;
+  let celebrating = false;
+
+  const taunts = [
+    "🍸 Whenever suits you — I'm easy.",
+    "Oops, missed me 👀",
+    "It's just drinks, not a dragon 🐉",
+    "The glass is getting lonely 🥲",
+    "Sunday really isn't that scary 😅",
+    "At this point it's basically a yes..."
+  ];
+
+  function getSafeInset(varName){
+    const v = getComputedStyle(document.documentElement).getPropertyValue(varName);
+    return parseFloat(v) || 0;
+  }
+
+  function moveNoButton(){
+    if(celebrating) return;
+    const rect = noBtn.getBoundingClientRect();
+
+    if(!noBtn.classList.contains('dodging')){
+      noBtn.style.left = rect.left + 'px';
+      noBtn.style.top = rect.top + 'px';
+      noBtn.classList.add('dodging');
+      void noBtn.offsetWidth; // force reflow before animating
+    }
+
+    const margin = 20;
+    const safeTop = margin + getSafeInset('--safe-top');
+    const safeBottom = margin + getSafeInset('--safe-bottom');
+    const maxX = Math.max(margin, window.innerWidth - rect.width - margin);
+    const maxY = Math.max(safeTop, window.innerHeight - rect.height - safeBottom);
+
+    let newX, newY, tries = 0;
+    do{
+      newX = margin + Math.random() * (maxX - margin);
+      newY = safeTop + Math.random() * (maxY - safeTop);
+      tries++;
+    } while (tries < 10 && Math.hypot(newX - rect.left, newY - rect.top) < 90);
+
+    noBtn.style.left = newX + 'px';
+    noBtn.style.top = newY + 'px';
+
+    dodgeCount++;
+    updateTaunt();
+    growYes();
+    if (navigator.vibrate) navigator.vibrate(15);
+  }
+
+  function updateTaunt(){
+    const idx = Math.min(dodgeCount, taunts.length - 1);
+    taunt.style.opacity = 0;
+    setTimeout(() => {
+      taunt.textContent = taunts[idx];
+      taunt.style.opacity = 1;
+    }, 150);
+  }
+
+  function growYes(){
+    const scale = Math.min(1 + dodgeCount * 0.06, 1.5);
+    yesBtn.style.transform = `scale(${scale})`;
+  }
+
+  // Desktop: dodge when the cursor gets close
+  document.addEventListener('mousemove', (e) => {
+    if (celebrating) return;
+    const rect = noBtn.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    if (Math.hypot(e.clientX - cx, e.clientY - cy) < 70) moveNoButton();
+  });
+
+  // Mobile & click: dodge the instant someone tries to press it
+  noBtn.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    moveNoButton();
+  });
+  noBtn.addEventListener('click', (e) => e.preventDefault());
+
+  yesBtn.addEventListener('click', celebrate);
+
+  function celebrate(){
+    celebrating = true;
+    card.classList.add('celebrate');
+    const msg = document.createElement('p');
+    msg.className = 'celebrate-msg';
+    msg.textContent = "Yay! 🥂 Sunday it is — I'll text you the details!";
+    card.appendChild(msg);
+    burstConfetti();
+  }
+
+  function burstConfetti(){
+    const layer = document.getElementById('confetti');
+    const emojis = ['🍸','🥂','💕','✨','🎉'];
+    for (let i = 0; i < 50; i++){
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (16 + Math.random() * 14) + 'px';
+      el.style.animationDuration = (2.5 + Math.random() * 2) + 's';
+      el.style.animationDelay = (Math.random() * 0.5) + 's';
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 5500);
+    }
+  }
+
+  // Ambient floating hearts / bubbles in the background
+  function spawnFloatie(){
+    const layer = document.getElementById('floaties');
+    if (layer.children.length > 14) return;
+    const el = document.createElement('div');
+    el.className = 'floatie';
+    const emojis = ['💕','🥂','✨'];
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.setProperty('--drift', (Math.random() * 60 - 30) + 'px');
+    el.style.animationDuration = (6 + Math.random() * 5) + 's';
+    layer.appendChild(el);
+    setTimeout(() => el.remove(), 12000);
+  }
+  setInterval(spawnFloatie, 900);
+  spawnFloatie();
+</script>
+</body>
+</html>
